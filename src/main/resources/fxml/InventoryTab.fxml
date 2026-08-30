@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- ai-assisted: entry 8 & 9 -->
+<VBox prefWidth="1000.0" spacing="8" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.InventoryController">
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10" />
+    </padding>
+
+    <!-- Search / filter bar -->
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label text="Search:" />
+        <TextField fx:id="searchField" promptText="name, brand, category, unit, location or temperature" HBox.hgrow="ALWAYS" />
+        <Button fx:id="searchButton" text="Search" />
+        <Button fx:id="viewAllButton" text="View All" />
+        <Label text="Expiring within (days):" />
+        <TextField fx:id="expiringDaysField" prefWidth="70" />
+        <Button fx:id="findExpiringButton" text="Find Expiring" />
+        <Region HBox.hgrow="ALWAYS" />
+    </HBox>
+
+    <SplitPane dividerPositions="0.62" VBox.vgrow="ALWAYS">
+
+        <!-- All items -->
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colItemCode" prefWidth="90" text="Item Code" />
+                <TableColumn fx:id="colName" prefWidth="140" text="Name" />
+                <TableColumn fx:id="colBrand" prefWidth="100" text="Brand" />
+                <TableColumn fx:id="colCategory" prefWidth="90" text="Category" />
+                <TableColumn fx:id="colMeasurementUnit" prefWidth="80" text="Unit" />
+                <TableColumn fx:id="colLocation" prefWidth="100" text="Location" />
+                <TableColumn fx:id="colTemperature" prefWidth="90" text="Temp" />
+                <TableColumn fx:id="colQuantity" prefWidth="60" text="Qty" />
+                <TableColumn fx:id="colUnitCost" prefWidth="80" text="Unit Cost" />
+                <TableColumn fx:id="colDateReceived" prefWidth="95" text="Received" />
+                <TableColumn fx:id="colExpirationDate" prefWidth="95" text="Expires" />
+            </columns>
+        </TableView>
+
+        <!-- Add / edit form. Selecting a table row loads it here for editing. -->
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="4" left="10" right="4" top="4" />
+            </padding>
+
+            <Label style="-fx-font-weight: bold;" text="Item Details" />
+
+            <GridPane hgap="8" maxWidth="350.0" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="80.0" prefWidth="90.0" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+
+                <Label text="Item Code" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label fx:id="itemCodeLabel" style="-fx-text-fill: #666;" text="(auto-generated)" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Name" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="nameField" prefHeight="25.0" prefWidth="457.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Brand" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="brandField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Category" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <ComboBox fx:id="categoryCombo" editable="false" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <Label text="Measurement Unit" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <ComboBox fx:id="measurementUnitCombo" editable="false" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <Label text="Location" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <ComboBox fx:id="locationCombo" editable="false" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                <Label text="Temperature" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <ComboBox fx:id="temperatureCombo" editable="false" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                <Label text="Quantity" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                <TextField fx:id="quantityField" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                <Label text="Unit Cost ($)" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                <TextField fx:id="unitCostField" promptText="e.g. 12.50" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+                <Label text="Date Received" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                <DatePicker fx:id="dateReceivedPicker" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+
+                <Label text="Expiration Date" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                <DatePicker fx:id="expirationDatePicker" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <HBox spacing="8">
+                <Button fx:id="saveButton" text="Add Item" />
+                <Button fx:id="clearButton" text="Clear" />
+                <Button fx:id="deleteButton" text="Delete Selected" />
+            </HBox>
+
+            <Label fx:id="statusLabel" wrapText="true" />
+        </VBox>
+    </SplitPane>
+</VBox>

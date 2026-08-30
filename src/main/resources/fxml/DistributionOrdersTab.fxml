@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- ai-assisted: entry 13 -->
+<VBox prefWidth="1050.0" spacing="8" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DistributionOrdersController">
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10" />
+    </padding>
+
+    <!-- Search / filter bar -->
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label text="Search:" />
+        <TextField fx:id="searchField" promptText="beneficiary id or request id" HBox.hgrow="ALWAYS" />
+        <Button fx:id="searchButton" text="Search" />
+        <Button fx:id="viewAllButton" text="View All" />
+        <Region HBox.hgrow="ALWAYS" />
+    </HBox>
+
+    <!-- Generate plan bar -->
+    <HBox alignment="CENTER_LEFT" spacing="8" style="-fx-padding: 4 0 4 0;">
+        <Label style="-fx-font-weight: bold;" text="Generate Daily Plan:" />
+        <DatePicker fx:id="planDatePicker" />
+        <Button fx:id="generatePlanButton" text="Generate Plan" />
+        <Label text="(orders can only be created here — editing below only changes an existing order's items)" style="-fx-text-fill: #666; -fx-font-size: 11;" />
+    </HBox>
+
+    <SplitPane dividerPositions="0.55" VBox.vgrow="ALWAYS">
+
+        <!-- All orders -->
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colOrderId" prefWidth="90" text="Order ID" />
+                <TableColumn fx:id="colRequestId" prefWidth="90" text="Request ID" />
+                <TableColumn fx:id="colBeneficiary" prefWidth="160" text="Beneficiary" />
+                <TableColumn fx:id="colItems" prefWidth="220" text="Items × Qty" />
+                <TableColumn fx:id="colTotalUnits" prefWidth="80" text="Total Units" />
+            </columns>
+        </TableView>
+
+        <!-- Edit form. Selecting a table row loads it here; new orders are only
+             ever created via Generate Daily Plan above. -->
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="4" left="10" right="4" top="4" />
+            </padding>
+
+            <Label style="-fx-font-weight: bold;" text="Order Details" />
+
+            <GridPane hgap="8" maxWidth="420.0" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="90.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+
+                <Label text="Order ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label fx:id="orderIdLabel" style="-fx-text-fill: #666;" text="(select an order)" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Request ID" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Label fx:id="requestIdLabel" style="-fx-text-fill: #666;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Beneficiary" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Label fx:id="beneficiaryLabel" style="-fx-text-fill: #666;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            </GridPane>
+
+            <Label style="-fx-font-weight: bold;" text="Allocated Items" />
+
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <ComboBox fx:id="itemCombo" editable="false" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="quantityField" promptText="qty" prefWidth="70" />
+                <Button fx:id="addItemButton" text="Add Item" />
+            </HBox>
+
+            <TableView fx:id="itemsTable" prefHeight="160.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colAllocItemCode" prefWidth="100" text="Item Code" />
+                    <TableColumn fx:id="colAllocName" prefWidth="160" text="Name" />
+                    <TableColumn fx:id="colAllocQuantity" prefWidth="70" text="Qty" />
+                </columns>
+            </TableView>
+
+            <HBox spacing="8">
+                <Button fx:id="removeItemButton" text="Remove Selected Item" />
+            </HBox>
+
+            <HBox spacing="8">
+                <Button fx:id="saveButton" text="Update Order" />
+                <Button fx:id="clearButton" text="Clear" />
+                <Button fx:id="deleteButton" text="Delete Selected" />
+            </HBox>
+
+            <Label fx:id="statusLabel" wrapText="true" />
+        </VBox>
+    </SplitPane>
+</VBox>

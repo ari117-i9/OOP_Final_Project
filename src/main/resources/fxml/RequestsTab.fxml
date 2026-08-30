@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<!-- ai-assisted: entry 11 -->
+<VBox prefWidth="1000.0" spacing="8" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.RequestsController">
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label text="Search:" />
+        <TextField fx:id="searchField" promptText="beneficiary id, urgency or date (yyyy-mm-dd)" HBox.hgrow="ALWAYS" />
+        <Button fx:id="searchButton" text="Search" />
+        <Button fx:id="viewAllButton" text="View All" />
+        <Region HBox.hgrow="ALWAYS" />
+    </HBox>
+
+    <SplitPane dividerPositions="0.5" VBox.vgrow="ALWAYS">
+
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colRequestId" prefWidth="90" text="Request ID" />
+                <TableColumn fx:id="colBeneficiary" prefWidth="160" text="Beneficiary" />
+                <TableColumn fx:id="colUrgency" prefWidth="80" text="Urgency" />
+                <TableColumn fx:id="colDate" prefWidth="95" text="Date" />
+                <TableColumn fx:id="colItems" prefWidth="220" text="Item Codes" />
+            </columns>
+        </TableView>
+
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="4" left="10" right="4" top="4" />
+            </padding>
+
+            <Label style="-fx-font-weight: bold;" text="Request Details" />
+
+            <GridPane hgap="8" maxWidth="420.0" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="90.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+
+                <Label text="Request ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label fx:id="requestIdLabel" style="-fx-text-fill: #666;" text="(auto-generated)" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Beneficiary" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ComboBox fx:id="beneficiaryCombo" editable="false" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Urgency" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <ComboBox fx:id="urgencyCombo" editable="false" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Request Date" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <DatePicker fx:id="requestDatePicker" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            </GridPane>
+
+            <Label style="-fx-font-weight: bold;" text="Requested Items" />
+
+            <TextField fx:id="itemFilterField" promptText="Filter available items by code or name" />
+
+            <HBox spacing="8" VBox.vgrow="ALWAYS">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Available" />
+                    <ListView fx:id="availableItemsList" prefHeight="180.0" prefWidth="164.0" VBox.vgrow="ALWAYS" />
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="8">
+                    <Button fx:id="addItemsButton" text="Add &gt;&gt;" />
+                    <Button fx:id="removeItemsButton" text="&lt;&lt; Remove" />
+                </VBox>
+
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Selected for this Request" />
+                    <ListView fx:id="selectedItemsList" prefHeight="180.0" prefWidth="163.0" VBox.vgrow="ALWAYS" />
+                </VBox>
+            </HBox>
+
+            <HBox spacing="8">
+                <Button fx:id="saveButton" text="Add Request" />
+                <Button fx:id="clearButton" text="Clear" />
+                <Button fx:id="deleteButton" text="Delete Selected" />
+            </HBox>
+
+            <Label fx:id="statusLabel" wrapText="true" />
+        </VBox>
+    </SplitPane>
+</VBox>

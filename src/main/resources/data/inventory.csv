@@ -1,0 +1,11 @@
+name,brand,category,measurement_unit,location,temperature,quantity,unit_cost_cents,date_received,expiration_date
+Jasmine Fragrant Rice 5kg,Faiza,Rice,Bag,Pantry,RoomTemp,50,1590,2026-06-01,
+Cooking Oil 1L,Saji,CookingOil,Bottle,Pantry,RoomTemp,40,850,2026-06-01,2027-01-01
+Sardines in Tomato Sauce,Ayam Brand,Canned,Can,Pantry,RoomTemp,60,320,2026-06-02,2028-06-02
+Instant Noodles Curry,Maggi,InstantNoodles,Pack,Pantry,RoomTemp,100,120,2026-06-02,2027-06-02
+Wheat Biscuits,Marie,Biscuits,Pack,Pantry,RoomTemp,45,250,2026-06-03,2027-03-03
+Sliced White Bread,Gardenia,Bread,Piece,Pantry,RoomTemp,20,320,2026-08-05,2026-08-12
+Fresh Chicken Eggs,Ayamas,Eggs,Box,Cooler,Cold,30,900,2026-08-05,2026-08-25
+Frozen Chicken Nuggets,Ayamas,Frozen,Bag,Freezer,Frozen,25,1200,2026-07-01,2027-01-01
+Kicap Manis Soy Sauce,Adabi,Condiments,Bottle,Pantry,RoomTemp,35,450,2026-06-10,2028-06-10
+100 Plus Isotonic Drink,F&N,Beverages,Bottle,Pantry,RoomTemp,48,220,2026-06-15,2027-06-15
